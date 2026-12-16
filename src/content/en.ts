@@ -60,12 +60,12 @@ export const en: SiteContent = {
       cta: { label: "Read about the book", href: "/resilience" },
     },
     courseBar: {
-      label: "New course this spring: psychological resilience in sustainability work. Four online sessions in April and May. The book is included.",
+      label: "New this spring: a four-session online course on psychological resilience in sustainability work, with the book included.",
       cta: "Read more",
     },
     courseTeaser: {
       heading: "New course this spring",
-      body: "Psychological resilience in sustainability work: four online sessions in April and May, for people working in social or ecological sustainability. The course is held in Swedish and the book is included in the fee.",
+      body: "Kata is running a four-session online course in April and May for people working in social or ecological sustainability, on how to keep change work moving when progress is slow. It is held in Swedish, and the book is included in the fee.",
       cta: { label: "Read more and register", href: "/resilience" },
     },
     mediaTeaser: {

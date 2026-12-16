@@ -245,7 +245,7 @@ export default async function HomePage({
           </Prose>
           <p className="mt-6">
             <Link
-              href={home.courseTeaser.cta.href}
+              href={{ pathname: home.courseTeaser.cta.href, hash: "course" }}
               className="inline-block border border-[var(--color-ink)] px-5 py-2.5"
             >
               {home.courseTeaser.cta.label}

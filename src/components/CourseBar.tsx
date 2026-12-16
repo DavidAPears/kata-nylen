@@ -46,7 +46,13 @@ export function CourseBar({
       <div className="mx-auto flex w-full max-w-5xl items-start gap-4 px-5 py-3 sm:items-center sm:px-8">
         <p className="flex-1 text-[var(--color-ink-muted)]">
           {copy.label}{" "}
-          <Link href={href} className="whitespace-nowrap underline underline-offset-4">
+          {/* Lands on the course section itself. Sending someone to the top
+              of the page makes them hunt past the book for the thing the bar
+              just promised them. */}
+          <Link
+            href={{ pathname: href, hash: "course" }}
+            className="whitespace-nowrap underline underline-offset-4"
+          >
             {copy.cta}
           </Link>
         </p>

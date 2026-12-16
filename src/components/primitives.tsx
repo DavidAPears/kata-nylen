@@ -43,7 +43,10 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`border-t border-[var(--color-line)] py-12 sm:py-16 ${
+      /* scroll-mt: when a link targets this section by id, the browser puts
+         it flush against the top of the window. A little breathing room makes
+         it read as arriving somewhere rather than being cut off. */
+      className={`scroll-mt-6 border-t border-[var(--color-line)] py-12 sm:py-16 ${
         tone === "sunken" ? "bg-[var(--color-surface-sunken)]" : ""
       }`}
     >
