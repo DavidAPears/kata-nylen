@@ -117,6 +117,19 @@ export type BookReleaseContent = {
     themesHeading: string;
     purchaseLabel: string;
   };
+  /**
+   * The open course SHIFT Collective runs from the book.
+   *
+   * ⚠️ Time-limited. The Swedish copy says "I vår", so this needs revisiting
+   * after spring 2027: either updated for the next intake or removed. A
+   * course announcement that has quietly gone stale is worse than none.
+   */
+  course: {
+    heading: string;
+    body: string;
+    ctaLabel: string;
+    ctaHref: string;
+  };
   /** Caption for the photograph from the launch evening. */
   launchPhoto: {
     caption: string;

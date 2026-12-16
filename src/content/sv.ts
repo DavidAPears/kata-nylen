@@ -139,6 +139,12 @@ export const sv: SiteContent = {
       themesHeading: "Teman",
       purchaseLabel: "Hitta boken",
     },
+    course: {
+      heading: "Psykologisk resiliens i hållbarhetsarbetet",
+      body: "I vår leder jag en öppen utbildning för dig som arbetar med social eller ekologisk hållbarhet och vill hitta sätt att hålla i förändringsarbetet när framstegen tar tid eller prioriteringarna skiftar. Vi utgår från min bok Psykologisk resiliens och arbetar med konkreta utmaningar från deltagarnas vardag. Utbildningen ges digitalt och boken ingår i kursavgiften.",
+      ctaLabel: "Läs mer och anmäl dig hos SHIFT Collective",
+      ctaHref: "https://www.shiftcollective.se/psykologisk-resiliens",
+    },
     launchPhoto: {
       caption:
         "Kata Nylén läser ur Psykologisk resiliens på releasekvällen, Djupet i Stockholm, 11 november 2026.",

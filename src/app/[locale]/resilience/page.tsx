@@ -219,6 +219,33 @@ export default async function BookReleasePage({
       </Section>
 
       {/*
+        The open course SHIFT Collective runs from the book.
+
+        Sits directly under "Om boken" because that is where someone who has
+        just read about the book is, and it is the obvious next step for them.
+
+        Booking lives on SHIFT's own site, so this is an outbound link rather
+        than a form: one place holds the dates, the price and the registration,
+        and it is not this one. The link opens in a new tab and carries
+        noopener, like every other external link here.
+      */}
+      <Section ornament id="course" heading={bookRelease.course.heading}>
+        <Prose>
+          <p>{bookRelease.course.body}</p>
+        </Prose>
+        <p className="mt-6">
+          <a
+            href={bookRelease.course.ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block border border-[var(--color-ink)] px-5 py-2.5"
+          >
+            {bookRelease.course.ctaLabel}
+          </a>
+        </p>
+      </Section>
+
+      {/*
         A photograph from the evening the book came out.
 
         Full container width, which is wider than the prose above it and gives

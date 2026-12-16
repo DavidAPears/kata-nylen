@@ -138,6 +138,15 @@ export const en: SiteContent = {
       themesHeading: "Themes",
       purchaseLabel: "Find the book",
     },
+    course: {
+      heading: "Psychological resilience in sustainability work",
+      // Kata's own Swedish, translated. The course itself is given in Swedish,
+      // which the last sentence says outright rather than leaving an English
+      // reader to find out at the booking page.
+      body: "This spring Kata is leading an open course for people working in social or ecological sustainability who want to sustain change work when progress is slow or priorities shift. It is built on her book Psykologisk resiliens and works with real challenges from the participants' own work. The course is held online and in Swedish, and the book is included in the fee.",
+      ctaLabel: "Read more and register with SHIFT Collective",
+      ctaHref: "https://www.shiftcollective.se/psykologisk-resiliens",
+    },
     launchPhoto: {
       caption:
         "Kata Nylén reading from Psykologisk resiliens at the launch, Djupet in Stockholm, 11 November 2026.",
