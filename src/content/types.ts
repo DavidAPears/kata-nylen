@@ -78,6 +78,22 @@ export type HomeContent = {
     description: string;
     cta: Cta;
   };
+  /**
+   * One-line announcement bar, shown until `course.promoteUntil`.
+   *
+   * No price: it lives on the booking page, which is the one place that has
+   * to be right about it. Dates, format and the book included are enough.
+   */
+  courseBar: {
+    label: string;
+    cta: string;
+  };
+  /** The course, on the homepage, for anyone who dismissed the bar. */
+  courseTeaser: {
+    heading: string;
+    body: string;
+    cta: Cta;
+  };
   /** Kata asked for a route to the media page from the homepage, because it
    *  was only reachable through a small link under Publikationer. */
   mediaTeaser: {

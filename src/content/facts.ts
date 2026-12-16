@@ -931,6 +931,40 @@ export const furtherClients: Client[] = [
   { id: "science-park-boras", name: { sv: "Science Park Borås", en: "Science Park Borås" } },
 ];
 
+/**
+ * The open course SHIFT Collective runs from the book.
+ *
+ * Confirmed from SHIFT's own page, 16 Dec 2026: four 90-minute sessions on
+ * Teams, 13.00 to 14.30, with the book included in the fee.
+ *
+ * The fee is deliberately not here. It belongs on the booking page, which is
+ * the one place that has to be right about it, and quoting it in two places
+ * is how they end up disagreeing.
+ */
+export const course = {
+  url: "https://www.shiftcollective.se/psykologisk-resiliens",
+  sessions: ["2027-04-13", "2027-04-27", "2027-05-04", "2027-05-11"],
+  /**
+   * Promotion stops after this date.
+   *
+   * ⚠️ Set to the first session, because a banner advertising a course that
+   * has already started is worse than no banner. Kata has not told us when
+   * registration actually closes; when she does, use that instead, since it
+   * will be earlier.
+   */
+  promoteUntil: "2027-04-13",
+} as const;
+
+/**
+ * Whether the course should still be advertised.
+ *
+ * Takes the date as an argument so it can be tested, and so the banner can
+ * check it in the browser rather than inheriting whenever the page was built.
+ */
+export function isCoursePromoted(now: Date = new Date()): boolean {
+  return now < new Date(`${course.promoteUntil}T23:59:59+02:00`);
+}
+
 /** §1 / §9: the organisations Kata works through. These URLs are confirmed. */
 export type Organisation = {
   id: string;

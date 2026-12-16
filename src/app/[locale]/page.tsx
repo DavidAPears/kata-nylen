@@ -10,6 +10,7 @@ import {
   bookSubtitleFor,
   organisations,
   hostOf,
+  isCoursePromoted,
 } from "@/content/facts";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
@@ -202,7 +203,7 @@ export default async function HomePage({
       </Section>
 
       {/* Areas of work */}
-      <Section ornament id="areas" heading={home.areasOfWork.heading}>
+      <Section ornament id="areas" heading={home.areasOfWork.heading} tone="sunken">
         <Prose>
           <p>{home.areasOfWork.intro}</p>
         </Prose>
@@ -217,7 +218,7 @@ export default async function HomePage({
       </Section>
 
       {/* Speaking teaser */}
-      <Section ornament id="speaking" heading={home.speakingTeaser.heading} tone="sunken">
+      <Section ornament id="speaking" heading={home.speakingTeaser.heading}>
         <Prose>
           <p>{home.speakingTeaser.body}</p>
         </Prose>
@@ -230,6 +231,30 @@ export default async function HomePage({
 
       {/* Collectives — link out, never duplicate their content (§9) */}
       {/*
+        The course, for anyone who dismissed the bar or arrived after it
+        stopped running. The bar is a nudge and disappears for good once
+        closed; this is the permanent home for the course on katanylen.com.
+
+        Links to the resilience page rather than straight to SHIFT, so the
+        full description and the booking link sit together in one place.
+      */}
+      {isCoursePromoted() ? (
+        <Section ornament id="course" heading={home.courseTeaser.heading} tone="sunken">
+          <Prose>
+            <p>{home.courseTeaser.body}</p>
+          </Prose>
+          <p className="mt-6">
+            <Link
+              href={home.courseTeaser.cta.href}
+              className="inline-block border border-[var(--color-ink)] px-5 py-2.5"
+            >
+              {home.courseTeaser.cta.label}
+            </Link>
+          </p>
+        </Section>
+      ) : null}
+
+      {/*
         Names and links only. The detail on what each one is, and what Kata
         does in it, lives on the About page; repeating it here would turn the
         home page into a directory.
@@ -238,7 +263,18 @@ export default async function HomePage({
         files, which is where the old version had drifted: it still showed two
         entries after Kata named three more.
       */}
-      <Section ornament id="organisations" heading={home.organisations.heading}>
+      {/*
+        Tone follows whatever came before it. The sections alternate cream and
+        sunken down the page, and the course block between this and Speaking
+        disappears once the course has started, which would otherwise leave
+        two cream sections running together.
+      */}
+      <Section
+        ornament
+        id="organisations"
+        heading={home.organisations.heading}
+        tone={isCoursePromoted() ? "default" : "sunken"}
+      >
         <Prose>
           <p>{home.organisations.body}</p>
         </Prose>

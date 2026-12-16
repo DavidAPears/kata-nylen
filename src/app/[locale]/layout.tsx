@@ -5,9 +5,11 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing, locales, type Locale } from "@/i18n/routing";
 import { getContent } from "@/content";
+import { isCoursePromoted } from "@/content/facts";
 import { getPathname } from "@/i18n/navigation";
 import { resolveSiteUrl, isIndexable } from "@/lib/site-url";
 import { Header } from "@/components/Header";
+import { CourseBar } from "@/components/CourseBar";
 import { Footer } from "@/components/Footer";
 import { PersonJsonLd, WebSiteJsonLd } from "@/components/StructuredData";
 import { displayFont, bodyFont } from "../fonts";
@@ -108,6 +110,23 @@ export default async function LocaleLayout({
   return (
     <html lang={content.htmlLang} className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body className="min-h-dvh flex flex-col">
+        {/*
+          Hides the course bar before first paint for anyone who has already
+          dismissed it.
+
+          The bar is server-rendered so a first-time visitor is not shifted
+          down a moment after load. That would normally mean returning
+          visitors see it flash and vanish, so this runs before the body
+          paints and lets CSS hide it outright. Same trick a theme toggle
+          uses. The key is shared with CourseBar.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('katanylen:course-bar-dismissed')==='1')" +
+              "document.documentElement.classList.add('course-bar-dismissed')}catch(e){}",
+          }}
+        />
         <NextIntlClientProvider>
           <a
             href="#main"
@@ -115,6 +134,9 @@ export default async function LocaleLayout({
           >
             {content.nav.skipToContent}
           </a>
+          {isCoursePromoted() ? (
+            <CourseBar copy={content.home.courseBar} href="/resilience" />
+          ) : null}
           <Header locale={locale as Locale} />
           <main id="main" className="flex-1">
             {children}

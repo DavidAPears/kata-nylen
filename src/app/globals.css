@@ -171,3 +171,15 @@ img, svg, video, iframe, canvas {
   white-space: nowrap;
   border: 0;
 }
+
+/*
+  Hides the spring-course announcement for anyone who has dismissed it.
+
+  The class is set by a small script in the layout before the body paints, so
+  a returning visitor never sees the bar appear and then disappear. The bar
+  itself is server-rendered, which is what keeps a first-time visitor from
+  having the page shift down under them after hydration.
+*/
+.course-bar-dismissed [data-course-bar] {
+  display: none;
+}

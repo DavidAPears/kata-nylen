@@ -60,6 +60,15 @@ export const sv: SiteContent = {
         "Hur kan vi LÄKA oss själva, andra och vår omvärld genom att odla resiliens? I boken visar Kata hur vi kan stärka vår förmåga att möta motgångar och osäkerhet. Vägledande är LÄKA: Lyssna, Älska, Kollektivisera och Agera.",
       cta: { label: "Läs om boken", href: "/resilience" },
     },
+    courseBar: {
+      label: "Ny utbildning i vår: Psykologisk resiliens i hållbarhetsarbetet. Fyra digitala träffar i april och maj. Boken ingår.",
+      cta: "Läs mer",
+    },
+    courseTeaser: {
+      heading: "Ny utbildning i vår",
+      body: "Psykologisk resiliens i hållbarhetsarbetet: fyra digitala träffar i april och maj, för dig som arbetar med social eller ekologisk hållbarhet. Boken ingår i kursavgiften.",
+      cta: { label: "Läs mer och anmäl dig", href: "/resilience" },
+    },
     mediaTeaser: {
       heading: "Kata i media",
       body: "Intervjuer, samtal och medverkan i tv, radio och press om psykologi, resiliens och förändring.",

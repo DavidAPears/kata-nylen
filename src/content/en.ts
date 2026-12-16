@@ -59,6 +59,15 @@ export const en: SiteContent = {
         "How can we LÄKA, heal, ourselves, each other and the world around us by cultivating resilience? In the book Kata shows how we can strengthen our capacity to meet adversity and uncertainty. The guide is LÄKA: Lyssna, Älska, Kollektivisera and Agera.",
       cta: { label: "Read about the book", href: "/resilience" },
     },
+    courseBar: {
+      label: "New course this spring: psychological resilience in sustainability work. Four online sessions in April and May. The book is included.",
+      cta: "Read more",
+    },
+    courseTeaser: {
+      heading: "New course this spring",
+      body: "Psychological resilience in sustainability work: four online sessions in April and May, for people working in social or ecological sustainability. The course is held in Swedish and the book is included in the fee.",
+      cta: { label: "Read more and register", href: "/resilience" },
+    },
     mediaTeaser: {
       heading: "Kata in the media",
       body: "Interviews, conversations and appearances on television, radio and in the press, on psychology, resilience and change.",
