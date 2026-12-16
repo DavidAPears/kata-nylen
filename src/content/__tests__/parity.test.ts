@@ -152,3 +152,39 @@ describe("voice: the site does not speak as a company", () => {
     expect(offenders(content.speaking.cta, "speaking.cta")).toEqual([]);
   });
 });
+
+describe("voice: Kata is described, she does not narrate", () => {
+  /*
+    The site refers to Kata in the third person throughout. Copy she sends
+    tends to arrive in the first person, which is natural when she is writing
+    it, and reads as a different person the moment it sits beside everything
+    else. The SHIFT course announcement arrived that way in December.
+
+    The reader is still "du" / "you". That is a separate thing and it is
+    right: these sections are speaking to someone deciding something.
+  */
+  const FIRST_PERSON_SV = /\b(jag|mig|min|mitt|mina)\b/i;
+  const FIRST_PERSON_EN = /\b(I|me|my|mine)\b/;
+
+  it("Swedish course copy speaks about Kata, not as her", () => {
+    const { course } = sv.bookRelease;
+    for (const [field, text] of Object.entries(course)) {
+      if (field === "ctaHref") continue;
+      expect(FIRST_PERSON_SV.test(text), `${field}: ${text}`).toBe(false);
+    }
+  });
+
+  it("English course copy speaks about Kata, not as her", () => {
+    const { course } = en.bookRelease;
+    for (const [field, text] of Object.entries(course)) {
+      if (field === "ctaHref") continue;
+      expect(FIRST_PERSON_EN.test(text), `${field}: ${text}`).toBe(false);
+    }
+  });
+
+  it("still addresses the reader directly", () => {
+    // Third person about Kata, second person to the reader. Losing the "dig"
+    // would make it a notice rather than an invitation.
+    expect(sv.bookRelease.course.body).toMatch(/\bdig\b/);
+  });
+});

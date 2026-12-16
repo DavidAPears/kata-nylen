@@ -141,7 +141,16 @@ export const sv: SiteContent = {
     },
     course: {
       heading: "Psykologisk resiliens i hållbarhetsarbetet",
-      body: "I vår leder jag en öppen utbildning för dig som arbetar med social eller ekologisk hållbarhet och vill hitta sätt att hålla i förändringsarbetet när framstegen tar tid eller prioriteringarna skiftar. Vi utgår från min bok Psykologisk resiliens och arbetar med konkreta utmaningar från deltagarnas vardag. Utbildningen ges digitalt och boken ingår i kursavgiften.",
+      /*
+        Kata wrote this in the first person: "leder jag", "min bok", "Vi
+        utgår". It is her course, so that was a fair way to write it, but the
+        site describes her in the third person everywhere else and this would
+        have been the only place she speaks as "I".
+
+        The reader is still addressed as "du", which is right: the section is
+        speaking to someone deciding whether to come.
+      */
+      body: "I vår leder Kata en öppen utbildning för dig som arbetar med social eller ekologisk hållbarhet och vill hitta sätt att hålla i förändringsarbetet när framstegen tar tid eller prioriteringarna skiftar. Utbildningen utgår från hennes bok Psykologisk resiliens och arbetar med konkreta utmaningar från deltagarnas vardag. Den ges digitalt och boken ingår i kursavgiften.",
       ctaLabel: "Läs mer och anmäl dig hos SHIFT Collective",
       ctaHref: "https://www.shiftcollective.se/psykologisk-resiliens",
     },
