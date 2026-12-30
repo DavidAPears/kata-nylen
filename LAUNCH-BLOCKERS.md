@@ -265,9 +265,11 @@ translation, so she should correct tone as well as wording.
 - **Cover asset**: the publisher has a press-image download on that page
   (credit: John Persson). That is the authoritative source.
 - **Photo credit**: the press portraits of Kata are by **Karin Boo**, credited
-  both by Natur & Kultur and on the Klimatklubben interview. Two independent
-  sources, so if the portrait on the site is one of hers it very likely needs
-  that credit (§23, photography rights).
+  by Natur & Kultur, on the Klimatklubben interview and in MåBra's byline.
+  Her site is [karinboo.se](https://www.karinboo.se) and the launch
+  photograph's credit now links to it. **Still open**: whether the portrait
+  file on the site is one of hers. It is named "placeholder" and nobody has
+  confirmed it, so it stays uncredited until Kata says (§23).
 - Confirmed speaking topics and formats — **do not publish unapproved ones**
 - Verified credentials, previous events, approved testimonials if any
 - Social/professional profile URLs (these feed the JSON-LD, confirmed only)

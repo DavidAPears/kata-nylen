@@ -78,6 +78,7 @@ export default async function BookReleasePage({
   const cover = resolved(book.cover);
   const launchPhoto = launchEvent.photo;
   const photoCredit = resolved(launchPhoto.credit);
+  const photoCreditUrl = resolved(launchPhoto.creditUrl);
 
   return (
     // The book's own colourway, scoped to this page. Everything else on the
@@ -271,7 +272,12 @@ export default async function BookReleasePage({
               {bookRelease.launchPhoto.caption}
               {photoCredit ? (
                 <span className="block">
-                  {bookRelease.launchPhoto.creditLabel}: {photoCredit}
+                  {bookRelease.launchPhoto.creditLabel}:{" "}
+                  {photoCreditUrl ? (
+                    <ExternalAnchor href={photoCreditUrl}>{photoCredit}</ExternalAnchor>
+                  ) : (
+                    photoCredit
+                  )}
                 </span>
               ) : null}
             </figcaption>

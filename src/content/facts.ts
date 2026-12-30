@@ -103,9 +103,14 @@ export const person = {
     * approved image and that the photography rights are cleared (§23) before
     * launch; swap the src when the final one arrives.
     *
-    * Her press portraits are credited to KARIN BOO, both by Natur & Kultur
-    * and on the Klimatklubben interview. If this is one of hers, it likely
-    * needs that credit.
+    * Her press portraits are credited to KARIN BOO by Natur & Kultur, on the
+    * Klimatklubben interview and in MåBra's byline. Three independent
+    * sources, and Karin's site is at karinboo.se (supplied 30 Dec 2026).
+    *
+    * ⚠️ What is still NOT confirmed is that THIS file is one of hers. It is
+    * still called "placeholder". Ask Kata outright before crediting it: a
+    * credit on the wrong photograph is worse than none, and it would put
+    * Karin's name on someone else's work.
     */
   portrait: {
     src: "/images/portrait-placeholder.jpg",
@@ -290,6 +295,12 @@ export const launchEvent = {
       en: "Kata Nylén reading from her book in pink and yellow stage light, with the audience in the foreground.",
     },
     credit: "Karin Boo" as Fact<string>,
+    /**
+     * Her own site, supplied by Kata on 30 Dec 2026. The credit links out to
+     * it: a photographer who is named should also be findable, and the link
+     * is worth something to both of them.
+     */
+    creditUrl: "https://www.karinboo.se" as Fact<string>,
   },
   accessibility: { sv: TODO as Fact<string>, en: TODO as Fact<string> },
 };
