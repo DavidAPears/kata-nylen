@@ -60,7 +60,7 @@ export const en: SiteContent = {
       cta: { label: "Read about the book", href: "/resilience" },
     },
     courseBar: {
-      label: "New this spring: a four-session online course on psychological resilience in sustainability work, with the book included.",
+      label: "New this spring: a four-session online course on psychological resilience in sustainability work, across April and May, with the book included.",
       cta: "Read more",
     },
     courseTeaser: {

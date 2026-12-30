@@ -62,15 +62,30 @@ export function MediaEntry({
 
   return (
     <li className="border-t border-[var(--color-line)] py-4">
-      <ExternalAnchor href={item.url}>
-        <span lang={locale === "sv" ? "sv" : undefined}>{item.title[locale]}</span>
-      </ExternalAnchor>
+      {/*
+        Normally the title is the link. Where the link goes somewhere other
+        than the appearance itself, the title stays as plain text and the
+        link gets its own label further down, so nothing promises a recording
+        that is not at the other end.
+      */}
+      {item.linkLabel ? (
+        <p lang={locale === "sv" ? "sv" : undefined}>{item.title[locale]}</p>
+      ) : (
+        <ExternalAnchor href={item.url}>
+          <span lang={locale === "sv" ? "sv" : undefined}>{item.title[locale]}</span>
+        </ExternalAnchor>
+      )}
       <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
         {[item.source, item.year, role].filter(Boolean).join(" · ")}
       </p>
       {item.note ? (
         <p className="mt-1 max-w-[var(--measure)] text-sm text-[var(--color-ink-muted)]">
           {item.note[locale]}
+        </p>
+      ) : null}
+      {item.linkLabel ? (
+        <p className="mt-2 text-sm">
+          <ExternalAnchor href={item.url}>{item.linkLabel[locale]}</ExternalAnchor>
         </p>
       ) : null}
     </li>

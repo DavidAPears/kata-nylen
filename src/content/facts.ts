@@ -564,6 +564,16 @@ export type MediaItem = {
    * in it.
    */
   note?: { sv: string; en: string };
+  /**
+   * Replaces the title as the link text, for entries whose link does not go
+   * to the appearance itself.
+   *
+   * The SVT Play episode expired, so that entry points at Kata's own post
+   * about the conversation. Making the programme title the link would promise
+   * a replay that is not there. With a label, the title names the appearance
+   * and the link says plainly where it actually goes.
+   */
+  linkLabel?: { sv: string; en: string };
   /** Show on the shorter selections used elsewhere. */
   featured?: boolean;
 };
@@ -593,6 +603,76 @@ export const media: MediaItem[] = [
     note: {
       sv: "I Dagens ETC spalt Gröna frågan svarar Kata på läsarnas frågor om klimat, känslor och förändring ur ett psykologiskt perspektiv.",
       en: "In Dagens ETC's column Gröna frågan, Kata answers readers' questions about climate, emotion and change from a psychological perspective.",
+    },
+  },
+  {
+    /*
+      Headline taken from the article's own H1, which is what Kata sent. MaBra
+      runs two other variants in <title> and og:title, neither of which is the
+      headline a reader sees on the page.
+
+      Published 9 Dec 2026, written by Elisabeth Granseth, photograph by Karin
+      Boo.
+    */
+    id: "mabra-sarbarhet",
+    url: "https://www.mabra.com/psykologi/psykologen-darfor-blir-du-starkare-av-att-vara-sarbar/11736696",
+    source: "MåBra",
+    kind: "print",
+    role: "interview",
+    year: "2026",
+    title: {
+      sv: "Psykologen: Därför blir du starkare av att vara sårbar",
+      en: "The psychologist: why being vulnerable makes you stronger",
+    },
+    note: {
+      sv: "Kata Nylén om hur vi kan odla psykologisk resiliens genom att våga visa oss sårbara och be om det stöd vi behöver.",
+      en: "Kata Nylén on cultivating psychological resilience by daring to be vulnerable and asking for the support we need.",
+    },
+  },
+  {
+    /*
+      The SVT Play episode has expired, so this links to Kata's own post about
+      the conversation instead.
+
+      `linkLabel` is why: with the programme title as the link, anyone
+      clicking would expect to watch it. The title names the appearance, and
+      the link says what is actually at the other end. Her instruction.
+
+      If SVT ever provide a permanent clip, swap the url and drop linkLabel.
+    */
+    id: "sverige-live-aterhamtning",
+    url: "https://se.linkedin.com/posts/kata-nyl%C3%A9n-147b31127_hur-vet-man-n%C3%A4r-man-ska-stanna-kvar-i-n%C3%A5got-activity-7531756059007488000-GZo9",
+    source: "Sverige Live, SVT",
+    kind: "tv",
+    role: "interview",
+    year: "2026",
+    title: {
+      sv: "Så återhämtar du dig efter motgångar",
+      en: "How to recover after setbacks",
+    },
+    note: {
+      sv: "När behöver vi ge oss själva tid att återhämta oss, och när behöver vi förändra situationen? Kata Nylén om hur vi kan lyssna på våra behov och ta hjälp av varandra.",
+      en: "When do we need to give ourselves time to recover, and when do we need to change the situation? Kata Nylén on listening to what we need and leaning on one another.",
+    },
+    linkLabel: {
+      sv: "Läs Katas inlägg om samtalet",
+      en: "Read Kata's post about the conversation",
+    },
+  },
+  {
+    id: "heja-framtiden-699",
+    url: "https://hejaframtiden.se/heja-framtiden-podcast-699-kata-nylen/",
+    source: "Heja Framtiden",
+    kind: "podcast",
+    role: "interview",
+    year: "2026",
+    title: {
+      sv: "Heja Framtiden #699 med Kata Nylén",
+      en: "Heja Framtiden #699 with Kata Nylén",
+    },
+    note: {
+      sv: "Varför gör vi inte alltid det vi har bestämt oss för? Kata Nylén om vad som får oss att prova nya beteenden och göra dem till vanor.",
+      en: "Why do we not always do what we have decided to do? Kata Nylén on what makes us try new behaviours and turn them into habits.",
     },
   },
   {
