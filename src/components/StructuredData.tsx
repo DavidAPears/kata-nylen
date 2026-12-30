@@ -46,6 +46,20 @@ export function PersonJsonLd({ locale }: { locale: Locale }) {
     ...(description ? { description } : {}),
     ...(portrait ? { image: `${site.url}${portrait.src}` } : {}),
     ...(person.sameAs.length > 0 ? { sameAs: person.sameAs } : {}),
+    /*
+      She works in both languages, and an English-speaking organisation
+      looking for a speaker has no way to know that from a Swedish-looking
+      name on a Swedish-looking site. Confirmed by David, 30 Dec 2026: she is
+      fluent in English and has worked with English-speaking companies.
+
+      It matters more than it looks. Assistants answering "who can present on
+      climate psychology in English" read this property; without it she is
+      filtered out of exactly the enquiries she wants.
+    */
+    knowsLanguage: [
+      { "@type": "Language", name: "Swedish", alternateName: "sv" },
+      { "@type": "Language", name: "English", alternateName: "en" },
+    ],
     // Affiliations are confirmed. Kata named these herself, 28 Sep 2026.
     affiliation: organisations.map((c) => ({
       "@type": "Organization",

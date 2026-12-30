@@ -28,10 +28,17 @@ export const en: SiteContent = {
 
   home: {
     seo: {
-      // This description is the sentence that shows in Google and on every
-      // shared link, so it carries the positioning Kata asked for rather than
-      // the old climate-first one.
-      title: "Kata Nylén | Psychologist, author and speaker",
+      // ENGLISH ONLY. The Swedish title keeps the organisational-psychology
+      // positioning Kata asked for in September, because Swedish buyers are
+      // who it is for. English serves a different buyer: UK and international
+      // organisations and universities booking her in English, where the term
+      // people actually search is "climate psychologist".
+      //
+      // Nothing here is a new claim. She co-authored Klimatpsykologi (2019)
+      // and co-founded Klimatpsykologerna; "climate psychology" is already
+      // approved English copy on the about, speaking and media pages. This
+      // only moves it into the one element search weights most.
+      title: "Kata Nylén | Climate psychologist, author and speaker",
       description:
         "Licensed psychologist and specialist in organisational psychology, author and speaker. Kata Nylén works on change leadership, implementation and psychological resilience.",
     },
@@ -296,9 +303,11 @@ export const en: SiteContent = {
 
   publications: {
     seo: {
-      title: "Publications",
+      // Named for the books rather than the page. "Publications" is a
+      // navigation label, not something anyone types into a search box.
+      title: "Books on climate psychology and resilience",
       description:
-        "Books by Kata Nylén on climate psychology, psychological resilience, behavioural change and cognitive behavioural therapy.",
+        "Books by Kata Nylén, co-author of Klimatpsykologi (2019), on climate psychology, psychological resilience, behavioural change and cognitive behavioural therapy.",
     },
     hero: {
       heading: "Publications",
@@ -320,8 +329,9 @@ export const en: SiteContent = {
     seo: {
       // "About Kata Nylén" became "About Kata Nylén | Kata Nylén" once the
       // title template was applied, which spent the whole line saying her
-      // name twice.
-      title: "About Kata",
+      // name twice. "About Kata" fixed that but spent it on nothing at all:
+      // two words, no term anyone searches for. This says what she is.
+      title: "About Kata: climate psychologist and author",
       description:
         "Kata Nylén is a Swedish psychologist, author and speaker working on climate psychology, psychological resilience, behavioural change and organisational psychology.",
     },
