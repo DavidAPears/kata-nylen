@@ -74,6 +74,12 @@ export const person = {
   /**
     * A second, monochrome portrait. Used on the media page, where it reads as
     * a press photograph rather than a website picture.
+    *
+    * ⚠️ NOT Karin Boo's, as far as anyone has said. This is a different
+    * photograph from a different session: different clothes, different
+    * backdrop, black studio rather than pink. David confirmed the COLOUR
+    * portrait is Karin's on 30 Dec 2026 and said nothing about this one, so
+    * it carries no credit until someone names its photographer.
     */
   portraitMono: {
     src: "/images/portrait-mono.webp",
@@ -103,14 +109,14 @@ export const person = {
     * approved image and that the photography rights are cleared (§23) before
     * launch; swap the src when the final one arrives.
     *
-    * Her press portraits are credited to KARIN BOO by Natur & Kultur, on the
-    * Klimatklubben interview and in MåBra's byline. Three independent
-    * sources, and Karin's site is at karinboo.se (supplied 30 Dec 2026).
+    * Photographed by KARIN BOO, confirmed by David on 30 Dec 2026. That
+    * matches the three published sources crediting her for Kata's press
+    * portraits: Natur & Kultur, the Klimatklubben interview and MåBra's
+    * byline.
     *
-    * ⚠️ What is still NOT confirmed is that THIS file is one of hers. It is
-    * still called "placeholder". Ask Kata outright before crediting it: a
-    * credit on the wrong photograph is worse than none, and it would put
-    * Karin's name on someone else's work.
+    * The filename still says "placeholder" and is not worth a rename: the
+    * URL is cached, linked from the OG card and sitting in the build output.
+    * The attribution is what mattered, and it is settled.
     */
   portrait: {
     src: "/images/portrait-placeholder.jpg",
@@ -120,7 +126,16 @@ export const person = {
     },
     width: 3151,
     height: 4724,
-  } as Fact<{ src: string; alt: { sv: string; en: string }; width: number; height: number }>,
+    credit: "Karin Boo",
+    creditUrl: "https://www.karinboo.se",
+  } as Fact<{
+    src: string;
+    alt: { sv: string; en: string };
+    width: number;
+    height: number;
+    credit?: string;
+    creditUrl?: string;
+  }>,
 };
 
 export const book = {

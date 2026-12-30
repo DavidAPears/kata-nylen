@@ -15,6 +15,7 @@ import {
 } from "@/content/facts";
 import { Container, Section, Prose, ExternalAnchor } from "@/components/primitives";
 import { TodoNote } from "@/components/TodoNote";
+import { PhotoCredit } from "@/components/PhotoCredit";
 import { BookJsonLd } from "@/components/StructuredData";
 
 export async function generateMetadata({
@@ -270,16 +271,11 @@ export default async function BookReleasePage({
             />
             <figcaption className="mt-3 max-w-[var(--measure)] text-sm text-[var(--color-ink-muted)]">
               {bookRelease.launchPhoto.caption}
-              {photoCredit ? (
-                <span className="block">
-                  {bookRelease.launchPhoto.creditLabel}:{" "}
-                  {photoCreditUrl ? (
-                    <ExternalAnchor href={photoCreditUrl}>{photoCredit}</ExternalAnchor>
-                  ) : (
-                    photoCredit
-                  )}
-                </span>
-              ) : null}
+              <PhotoCredit
+                label={content.photoCreditLabel}
+                name={photoCredit}
+                url={photoCreditUrl}
+              />
             </figcaption>
           </figure>
         </Section>

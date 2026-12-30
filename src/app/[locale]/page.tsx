@@ -16,6 +16,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { Container, Section, Prose, ExternalAnchor } from "@/components/primitives";
 import { TodoNote } from "@/components/TodoNote";
+import { PhotoCredit } from "@/components/PhotoCredit";
 
 export default async function HomePage({
   params,
@@ -24,7 +25,7 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { home } = getContent(locale);
+  const { home, photoCreditLabel } = getContent(locale);
   const portrait = resolved(person.portrait);
   const cover = resolved(book.cover);
 
@@ -81,6 +82,12 @@ export default async function HomePage({
                 // are vertically centred it left a slab of empty space above
                 // the headline. object-top keeps her face in frame as it crops.
                 className="max-h-[52vh] w-full rounded-xl object-cover object-top sm:max-h-[30rem]"
+              />
+              <PhotoCredit
+                label={photoCreditLabel}
+                name={portrait.credit}
+                url={portrait.creditUrl}
+                className="mt-2"
               />
             </div>
           ) : null}

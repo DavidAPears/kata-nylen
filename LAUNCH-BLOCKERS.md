@@ -266,10 +266,12 @@ translation, so she should correct tone as well as wording.
   (credit: John Persson). That is the authoritative source.
 - **Photo credit**: the press portraits of Kata are by **Karin Boo**, credited
   by Natur & Kultur, on the Klimatklubben interview and in MåBra's byline.
-  Her site is [karinboo.se](https://www.karinboo.se) and the launch
-  photograph's credit now links to it. **Still open**: whether the portrait
-  file on the site is one of hers. It is named "placeholder" and nobody has
-  confirmed it, so it stays uncredited until Kata says (§23).
+  Her site is [karinboo.se](https://www.karinboo.se). ~~Settled 30 Dec~~: the
+  colour portrait is hers, confirmed by David, and both it and the launch
+  photograph now carry a linked credit. **Still open**: the MONOCHROME
+  portrait on the media page is a different photograph from a different
+  session and nobody has named its photographer, so it carries no credit
+  (§23).
 - Confirmed speaking topics and formats — **do not publish unapproved ones**
 - Verified credentials, previous events, approved testimonials if any
 - Social/professional profile URLs (these feed the JSON-LD, confirmed only)

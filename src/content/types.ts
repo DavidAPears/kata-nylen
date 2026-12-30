@@ -149,8 +149,6 @@ export type BookReleaseContent = {
   /** Caption for the photograph from the launch evening. */
   launchPhoto: {
     caption: string;
-    /** Prefixes the credit, e.g. "Foto: Karin Boo". Shown only when we have one. */
-    creditLabel: string;
   };
   /**
    * Kept although the page no longer renders a form.
@@ -399,6 +397,15 @@ export type FooterContent = {
 
 export type SiteContent = {
   locale: "sv" | "en";
+  /**
+   * Prefixes a photographer's credit, e.g. "Foto: Karin Boo".
+   *
+   * One string for the whole site rather than one per page. Three
+   * photographs carry a credit and they must all word it the same way;
+   * duplicating it was how the launch photo ended up owning a label the
+   * portraits could not reach.
+   */
+  photoCreditLabel: string;
   /** BCP-47 tag used for the <html lang> attribute */
   htmlLang: string;
   nav: Nav;

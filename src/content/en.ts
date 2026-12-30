@@ -12,6 +12,7 @@ import type { SiteContent } from "./types";
 export const en: SiteContent = {
   locale: "en",
   htmlLang: "en",
+  photoCreditLabel: "Photo",
 
   nav: {
     home: "Home",
@@ -159,7 +160,6 @@ export const en: SiteContent = {
     launchPhoto: {
       caption:
         "Kata Nylén reading from Psykologisk resiliens at the launch, Djupet in Stockholm, 11 November 2026.",
-      creditLabel: "Photo",
     },
     rsvp: {
       heading: "RSVP",

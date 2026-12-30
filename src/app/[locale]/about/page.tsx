@@ -16,6 +16,7 @@ import {
 import { Container, Section, Prose, ExternalAnchor } from "@/components/primitives";
 import { iconForProfile, labelForProfile } from "@/components/SocialIcons";
 import { TodoNote } from "@/components/TodoNote";
+import { PhotoCredit } from "@/components/PhotoCredit";
 
 /**
  * The deep page about Kata.
@@ -65,6 +66,7 @@ export default async function AboutPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const copy = getContent(locale).about;
+  const { photoCreditLabel } = getContent(locale);
   const portrait = resolved(person.portrait);
   const authored = publications.filter((p) => p.role === "author");
 
@@ -79,14 +81,22 @@ export default async function AboutPage({
             </p>
           </div>
           {portrait ? (
-            <Image
-              src={portrait.src}
-              alt={portrait.alt[locale]}
-              width={portrait.width}
-              height={portrait.height}
-              sizes="(min-width: 640px) 28vw, 100vw"
-              className="max-h-[40vh] w-full rounded-xl object-cover object-top sm:max-h-none"
-            />
+            <div>
+              <Image
+                src={portrait.src}
+                alt={portrait.alt[locale]}
+                width={portrait.width}
+                height={portrait.height}
+                sizes="(min-width: 640px) 28vw, 100vw"
+                className="max-h-[40vh] w-full rounded-xl object-cover object-top sm:max-h-none"
+              />
+              <PhotoCredit
+                label={photoCreditLabel}
+                name={portrait.credit}
+                url={portrait.creditUrl}
+                className="mt-2"
+              />
+            </div>
           ) : null}
         </div>
       </Container>
