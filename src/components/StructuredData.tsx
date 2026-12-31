@@ -183,3 +183,34 @@ export function EventJsonLd({ locale }: { locale: Locale }) {
     />
   );
 }
+
+/**
+ * The speaking page's questions, as FAQPage.
+ *
+ * Google retired FAQ rich results for most sites, so this buys no stars in
+ * search. It is here for the assistants: of all the structured data on this
+ * site, FAQPage is the type they parse most reliably, and "does she speak in
+ * English", "does she travel" are questions people put to an assistant almost
+ * word for word.
+ *
+ * It reads the same strings the page renders, so the two can never disagree.
+ * Structured data that contradicts the visible page is worse than none: it is
+ * the thing search engines treat as spam.
+ */
+export function FaqJsonLd({ locale }: { locale: Locale }) {
+  const { speaking } = getContent(locale);
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        inLanguage: locale,
+        mainEntity: speaking.faq.items.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      }}
+    />
+  );
+}

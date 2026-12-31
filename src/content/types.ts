@@ -223,6 +223,23 @@ export type SpeakingContent = {
     body: string;
     cta: Cta;
   };
+  /**
+   * The questions an organiser actually asks before enquiring.
+   *
+   * Two jobs. For a reader it answers the things the rest of the page leaves
+   * implicit, above all whether Kata works in English and whether she travels.
+   * For a machine it is the one piece of structured data with evidence behind
+   * it: assistants parse FAQPage reliably, and these are the questions people
+   * put to an assistant almost word for word.
+   *
+   * ⚠️ Every answer must be derivable from something already confirmed. Fees,
+   * availability and lead times are NOT here, because nobody has told us what
+   * they are. An invented answer to a booking question is worse than silence.
+   */
+  faq: {
+    heading: string;
+    items: { id: string; question: string; answer: string }[];
+  };
 };
 
 export type PublicationsContent = {

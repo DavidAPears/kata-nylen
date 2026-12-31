@@ -298,6 +298,53 @@ export const sv: SiteContent = {
       body: "Berätta kort om sammanhanget så återkommer Kata.",
       cta: { label: "Förfrågan om föreläsning", href: "/contact" },
     },
+    faq: {
+      heading: "Vanliga frågor",
+      items: [
+        {
+          id: "english",
+          question: "Föreläser Kata på engelska?",
+          answer:
+            "Ja. Kata arbetar på både engelska och svenska och har föreläst för organ inom EU och FN.",
+        },
+        {
+          id: "travel",
+          question: "Reser Kata utanför Sverige?",
+          answer:
+            "Ja. Kata utgår från Sverige och reser internationellt för uppdrag.",
+        },
+        {
+          id: "online",
+          question: "Kan en föreläsning hållas digitalt?",
+          answer:
+            "Ja. Föreläsningar, workshops och samtal kan hållas digitalt lika väl som på plats.",
+        },
+        {
+          id: "formats",
+          question: "Vilka format erbjuder Kata?",
+          answer:
+            "Föreläsning, panel, workshop och modererat samtal. Upplägget anpassas efter sammanhanget och den tid som finns.",
+        },
+        {
+          id: "topics",
+          question: "Vad föreläser Kata om?",
+          answer:
+            "Organisationspsykologi och förändringsledning, implementering, psykologisk resiliens, beteendeförändring, klimatpsykologi och ledarskap i osäkerhet.",
+        },
+        {
+          id: "background",
+          question: "Vad har Kata för bakgrund?",
+          answer:
+            "Kata Nylén är legitimerad psykolog och specialist i organisationspsykologi. Hon är författare till Psykologisk resiliens och medförfattare till Klimatpsykologi, båda utgivna på Natur & Kultur.",
+        },
+        {
+          id: "booking",
+          question: "Hur bjuder jag in Kata att föreläsa?",
+          answer:
+            "Använd kontaktformuläret och berätta kort om evenemanget, datumet och vilket format du tänker dig, så återkommer Kata.",
+        },
+      ],
+    },
   },
 
   publications: {

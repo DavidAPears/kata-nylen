@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import { getContent } from "@/content";
 import { getPathname, Link } from "@/i18n/navigation";
 import { Container, Section, Prose, ExternalAnchor } from "@/components/primitives";
+import { FaqJsonLd } from "@/components/StructuredData";
 import { recognition, speakingCredentials, furtherClients } from "@/content/facts";
 
 export async function generateMetadata({
@@ -188,6 +189,28 @@ export default async function SpeakingPage({
           </Link>
         </p>
       </Section>
+
+      {/*
+        The FAQ sits immediately before the enquiry section, because every
+        question in it is one someone asks themselves on the way to deciding
+        whether to send that enquiry.
+
+        Plain <dl> rather than an accordion: seven short answers do not need
+        hiding, and anything collapsed behind JavaScript is one more thing
+        between a reader and the answer.
+      */}
+      <Section ornament id="faq" heading={speaking.faq.heading}>
+        <dl className="max-w-[var(--measure)] space-y-6">
+          {speaking.faq.items.map((item) => (
+            <div key={item.id}>
+              <dt className="font-medium">{item.question}</dt>
+              <dd className="mt-1 text-[var(--color-ink-muted)]">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <FaqJsonLd locale={locale} />
 
       <Section ornament id="enquiry" heading={speaking.cta.heading} tone="sunken">
         <Prose>

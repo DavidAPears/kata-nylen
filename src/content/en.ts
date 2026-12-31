@@ -312,6 +312,53 @@ export const en: SiteContent = {
       body: "Tell Kata a little about the event and she will come back to you.",
       cta: { label: "Speaking enquiry", href: "/contact" },
     },
+    faq: {
+      heading: "Common questions",
+      items: [
+        {
+          id: "english",
+          question: "Does Kata speak in English?",
+          answer:
+            "Yes. Kata works in both English and Swedish, and has given talks for bodies within the EU and the UN.",
+        },
+        {
+          id: "travel",
+          question: "Does Kata travel outside Sweden?",
+          answer:
+            "Yes. Kata is based in Sweden and travels internationally for engagements.",
+        },
+        {
+          id: "online",
+          question: "Can a session be held online?",
+          answer:
+            "Yes. Keynotes, workshops and moderated conversations can all be run online as well as in person.",
+        },
+        {
+          id: "formats",
+          question: "What formats does Kata offer?",
+          answer:
+            "Keynotes, panels, workshops and moderated conversations. Sessions are adapted to the setting and the time available.",
+        },
+        {
+          id: "topics",
+          question: "What does Kata speak about?",
+          answer:
+            "Organisational psychology and change leadership, implementation, psychological resilience, behavioural change, climate psychology, and leading through uncertainty.",
+        },
+        {
+          id: "background",
+          question: "What is Kata's background?",
+          answer:
+            "Kata Nylén is a licensed psychologist and a specialist in organisational psychology. She is the author of Psykologisk resiliens and a co-author of Klimatpsykologi, both published by Natur & Kultur.",
+        },
+        {
+          id: "booking",
+          question: "How do I invite Kata to speak?",
+          answer:
+            "Use the contact form with a little about the event, the date and the format you have in mind, and Kata will come back to you.",
+        },
+      ],
+    },
   },
 
   publications: {
