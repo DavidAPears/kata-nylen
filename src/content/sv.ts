@@ -305,7 +305,7 @@ export const sv: SiteContent = {
           id: "english",
           question: "Föreläser Kata på engelska?",
           answer:
-            "Ja. Kata arbetar på både engelska och svenska och har föreläst för organ inom EU och FN.",
+            "Ja. Kata arbetar på både engelska och svenska och tar uppdrag i hela Europa, digitalt eller på plats.",
         },
         {
           id: "travel",

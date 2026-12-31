@@ -318,8 +318,19 @@ export const en: SiteContent = {
         {
           id: "english",
           question: "Does Kata speak in English?",
+          /*
+            Was "and has given talks for bodies within the EU and the UN".
+            Both facts were true, but sitting in one sentence they implied the
+            EU and UN talks were given in English, which nobody has confirmed.
+            That credential still appears further up the page, where it does
+            not have to carry a claim about language.
+
+            "Across Europe" is supported by those engagements and is read as
+            including the UK. It does not say she has worked in the UK, which
+            she has not. When she does, this becomes "and the UK".
+          */
           answer:
-            "Yes. Kata works in both English and Swedish, and has given talks for bodies within the EU and the UN.",
+            "Yes. Kata works in both English and Swedish, and takes engagements across Europe, online or in person.",
         },
         {
           id: "travel",
