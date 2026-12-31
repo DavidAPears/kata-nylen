@@ -317,6 +317,7 @@ export const sv: SiteContent = {
     editorsLabel: "Redaktörer",
     viewLabel: "Hos förlaget",
     currentLabel: "Ny",
+    forthcomingLabel: "Kommande",
     mediaNudge:
       "Kata medverkar också regelbundet i tv, radio, press och poddar.",
     mediaNudgeLink: "Kata i media",
@@ -398,7 +399,7 @@ export const sv: SiteContent = {
     // {authored} and {chapters} are filled from the publications list itself,
     // so the sentence can never contradict the books printed under it.
     booksIntro:
-      "{authored} egna böcker för Natur & Kultur och Studentlitteratur, om klimatpsykologi, resiliens, kognitiv beteendeterapi i socialt arbete och klimatmedveten undervisning, samt kapitel i antologier.",
+      "{authored} egna böcker för Natur & Kultur, Studentlitteratur och Routledge, om klimatpsykologi, resiliens, kognitiv beteendeterapi i socialt arbete och klimatmedveten undervisning, samt kapitel i antologier. Boken för Routledge, på engelska, är kommande.",
     booksCta: { label: "Alla publikationer", href: "/publications" },
     organisationsHeading: "Organisationer och program",
     organisationsBody:

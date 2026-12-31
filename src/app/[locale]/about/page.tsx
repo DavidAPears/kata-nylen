@@ -164,13 +164,21 @@ export default async function AboutPage({
         <ul className="mt-6 max-w-2xl space-y-3">
           {authored.map((publication) => (
             <li key={publication.id}>
-              <ExternalAnchor href={publication.url}>
+              {publication.url ? (
+                <ExternalAnchor href={publication.url}>
+                  <span lang={locale === "en" && publication.titleEn ? "en" : "sv"}>
+                    {locale === "en" && publication.titleEn
+                      ? publication.titleEn
+                      : publication.title}
+                  </span>
+                </ExternalAnchor>
+              ) : (
                 <span lang={locale === "en" && publication.titleEn ? "en" : "sv"}>
                   {locale === "en" && publication.titleEn
                     ? publication.titleEn
                     : publication.title}
                 </span>
-              </ExternalAnchor>
+              )}
               <span className="text-[var(--color-ink-muted)]">
                 {publication.year ? ` · ${publication.year}` : ""} · {publication.publisher}
               </span>

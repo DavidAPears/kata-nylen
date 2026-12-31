@@ -28,12 +28,19 @@ export const en: SiteContent = {
 
   home: {
     seo: {
-      // This description is the sentence that shows in Google and on every
-      // shared link, so it carries the positioning Kata asked for rather than
-      // the old climate-first one.
-      title: "Kata Nylén | Psychologist, author and speaker",
+      /*
+        ENGLISH ONLY, and deliberately different from the Swedish.
+
+        Swedish serves Swedish organisations and keeps the organisational
+        psychology lead Kata asked for in September. English serves UK and
+        international organisers, who search "climate psychologist".
+
+        This wording is Kata's own, 31 Dec 2026. Do not reword it without
+        asking her: she chose it, including the ampersand.
+      */
+      title: "Kata Nylén | Climate Psychologist & Keynote Speaker",
       description:
-        "Licensed psychologist and specialist in organisational psychology, author and speaker. Kata Nylén works on change leadership, implementation and psychological resilience.",
+        "Licensed psychologist and specialist in organisational psychology. Kata Nylén speaks in English on climate psychology, resilience and change, online or in person.",
     },
     hero: {
       eyebrow: "Kata Nylén",
@@ -41,10 +48,23 @@ export const en: SiteContent = {
       // The headline stays exactly as it is. Kata asked for that, and it
       // already carries the new emphasis: "a world in change" read as climate
       // only because everything under it was climate.
+      /*
+        Kata's brief, 31 Dec 2026: make the organisational psychology clear,
+        and give UK organisers an easy way to enquire about a talk or
+        workshop, online or in person.
+
+        So the first sentence is her training, the second is the question she
+        answers, which is the one she says resonates most: what has to change
+        in an ordinary working week once a climate goal is agreed. The third
+        exists because nothing else on the site tells an English speaker she
+        works in English at all.
+      */
       standfirst:
-        "Licensed psychologist and specialist in organisational psychology, author and speaker. Kata works on turning knowledge, ambition and decisions into action inside organisations.",
-      primaryCta: { label: "Explore Kata's work", href: "/speaking" },
-      secondaryCta: { label: "Psychological resilience", href: "/resilience" },
+        "Licensed psychologist and specialist in organisational psychology, author and speaker. Kata works on what has to change in an ordinary working week once an organisation has agreed a climate goal. She speaks and runs workshops in English and Swedish, online or in person.",
+      // The old primary sent people to a page about her. An organiser who has
+      // got this far wants to ask a question, so that is now the first button.
+      primaryCta: { label: "Enquire about a talk", href: "/contact" },
+      secondaryCta: { label: "Talks and workshops", href: "/speaking" },
     },
     intro: {
       heading: "About Kata",
@@ -296,9 +316,10 @@ export const en: SiteContent = {
 
   publications: {
     seo: {
-      title: "Publications",
+      // "Publications" is a navigation label, not something anyone types.
+      title: "Books on climate psychology and resilience",
       description:
-        "Books by Kata Nylén on climate psychology, psychological resilience, behavioural change and cognitive behavioural therapy.",
+        "Books by Kata Nylén, co-author of Klimatpsykologi (2019), on climate psychology, psychological resilience, behavioural change and cognitive behavioural therapy.",
     },
     hero: {
       heading: "Publications",
@@ -311,6 +332,7 @@ export const en: SiteContent = {
     editorsLabel: "Edited by",
     viewLabel: "At the publisher",
     currentLabel: "New",
+    forthcomingLabel: "Forthcoming",
     mediaNudge:
       "Kata also appears regularly across television, radio, press and podcasts.",
     mediaNudgeLink: "Kata in the media",
@@ -320,8 +342,9 @@ export const en: SiteContent = {
     seo: {
       // "About Kata Nylén" became "About Kata Nylén | Kata Nylén" once the
       // title template was applied, which spent the whole line saying her
-      // name twice.
-      title: "About Kata",
+      // name twice. "About Kata" fixed that and spent it on nothing instead:
+      // two words nobody searches for. Specific to this page, per Kata.
+      title: "About Kata: climate psychologist and author",
       description:
         "Kata Nylén is a Swedish psychologist, author and speaker working on climate psychology, psychological resilience, behavioural change and organisational psychology.",
     },
@@ -393,7 +416,7 @@ export const en: SiteContent = {
     // {authored} and {chapters} are filled from the publications list itself,
     // so the sentence can never contradict the books printed under it.
     booksIntro:
-      "{authored} books of her own for Natur & Kultur and Studentlitteratur, on climate psychology, resilience, cognitive behavioural therapy in social work, and climate-aware teaching, plus chapters in edited volumes.",
+      "{authored} books of her own for Natur & Kultur, Studentlitteratur and Routledge, on climate psychology, resilience, cognitive behavioural therapy in social work, and climate-aware teaching, plus chapters in edited volumes. The Routledge book, in English, is forthcoming.",
     booksCta: { label: "All publications", href: "/publications" },
     organisationsHeading: "Organisations and programmes",
     organisationsBody:
@@ -410,9 +433,9 @@ export const en: SiteContent = {
 
   media: {
     seo: {
-      title: "Media",
+      title: "Media appearances and interviews",
       description:
-        "Kata Nylén in television, press, podcasts and online: interviews and appearances on climate psychology, resilience, climate anxiety and behavioural change.",
+        "Kata Nylén in television, press, podcasts and online, in English and Swedish: interviews on climate psychology, resilience, climate anxiety and behaviour change.",
     },
     hero: {
       heading: "Media",

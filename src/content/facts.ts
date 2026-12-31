@@ -344,11 +344,34 @@ export type Publication = {
    */
   titleEn?: string;
   subtitleEn?: string;
+  /**
+   * The language the work itself is in. Defaults to Swedish, because almost
+   * everything here is.
+   *
+   * Set to "en" for the Routledge titles, which are written in English. For
+   * those, `titleEn` is the same string as `title`, and that is correct
+   * rather than a translation someone forgot to do.
+   */
+  originalLanguage?: "sv" | "en";
   /** Year of the edition linked to. */
   year?: string;
   publisher: string;
-  url: string;
+  /**
+   * The publisher's own page. Optional, because a book can be announced
+   * before it has one: the forthcoming Routledge title has no public listing
+   * anywhere yet, and inventing a URL for it is not an option.
+   */
+  url?: string;
   role: "author" | "chapter";
+  /**
+   * Announced but not yet published.
+   *
+   * Shown with a label so a reader is never sent looking for something they
+   * cannot buy. Forthcoming books still count as hers, which is David's call
+   * of 31 Dec 2026: they are written, and leaving them off would undersell
+   * her to exactly the people she wants to reach.
+   */
+  forthcoming?: boolean;
   /** Other named authors, not including Kata. */
   withAuthors?: string[];
   /** Editors, for volumes she contributed a chapter to. */
@@ -411,6 +434,20 @@ export const publications: Publication[] = [
     publisher: "Natur & Kultur",
     url: "https://www.nok.se/titlar/akademisk-psykologi/klimatpsykologi/4cd7f427-fbf3-458d-b0cc-f75f3fbf71e8",
     role: "author",
+    /*
+      Kata asked, 31 Dec 2026, that this say plainly it is a Swedish-language
+      book, that the original title be kept, and that she be credited as a
+      co-author. The last two were already true: `withAuthors` renders as
+      "with Frida Hylander, Kali Andersson" and the Swedish title is the one
+      shown. This note covers the first.
+
+      Her phrasing used an em dash. The site does not use em or en dashes in
+      anything a reader sees, in either language, so it is a colon here.
+    */
+    note: {
+      sv: "Klimatpsykologi (2019): en bok på svenska om klimatpsykologi, skriven tillsammans med Frida Hylander och Kali Andersson.",
+      en: "Klimatpsykologi (2019): a Swedish-language book on climate psychology, co-written with Frida Hylander and Kali Andersson.",
+    },
     withAuthors: ["Frida Hylander", "Kali Andersson"],
     cover: { src: "/images/klimatpsykologi.webp", width: 640, height: 941 },
     summary: {
@@ -516,6 +553,66 @@ export const publications: Publication[] = [
       en: "Thoughts on the climate in the form of short stories, poetry, interviews, columns and comics, with contributions from writers, musicians, cartoonists and activists. Contributors include Greta Thunberg, Björn Wiman, Annika Norlin and Mats Jonsson. Kata Nylén wrote a chapter.",
     },
   },
+  {
+    /*
+      Supplied by Kata, 31 Dec 2026, and verified against Routledge's own
+      page for the handbook: chapter 33 is listed there under this title, and
+      the editors and publication year match.
+
+      Routledge dates the handbook 2027, so this is forthcoming. The chapter
+      is written; the volume is not out.
+
+      A CHAPTER, not a book of her own. That distinction is Kata's, from her
+      September review: contributions belong in the contributions group and
+      must not be counted among the books she wrote.
+    */
+    id: "routledge-handbook-mental-health-climate",
+    title: "Collective action and large-scale behaviour change",
+    subtitle: "For the planet and our mental health",
+    /* Written in English, unlike everything else here, so the "English title"
+       and the title are the same string. Stated rather than left undefined,
+       because undefined reads as a missing translation. */
+    originalLanguage: "en",
+    titleEn: "Collective action and large-scale behaviour change",
+    subtitleEn: "For the planet and our mental health",
+    year: "2027",
+    publisher: "Routledge",
+    url: "https://www.routledge.com/The-Routledge-International-Handbook-of-Mental-Health-and-the-Climate-Crisis/Anderson-Aruta/p/book/9781032775760",
+    role: "chapter",
+    forthcoming: true,
+    editors: ["Judith Anderson", "John J.B.R. Aruta"],
+    summary: {
+      sv: "Kata Nyléns kapitel i The Routledge International Handbook of Mental Health and the Climate Crisis, om kollektivt handlande och beteendeförändring i stor skala, för planeten och för vår psykiska hälsa.",
+      en: "Kata Nylén's chapter in The Routledge International Handbook of Mental Health and the Climate Crisis, on collective action and large-scale behaviour change, for the planet and for our mental health.",
+    },
+  },
+  {
+    /*
+      Announced by Kata, 31 Dec 2026. Her own book, in English, for Routledge.
+
+      ⚠️ NO URL, and no public listing anywhere: Routledge has not published a
+      page for it and nothing is indexed. Every other entry here links to the
+      publisher's own page and this one cannot, so it is the one publication
+      on the site resting on Kata's word alone. That is acceptable for a
+      forthcoming title of her own. Add the link the moment it exists.
+
+      ⚠️ No `year`. We do not have a publication date, and guessing one on a
+      page that is otherwise sourced would be worse than leaving it open.
+    */
+    id: "climate-psychology-transformational-change",
+    title: "Climate Psychology for Transformational Change",
+    subtitle: "Intertwined Crises, Collective Action and Resilience",
+    originalLanguage: "en",
+    titleEn: "Climate Psychology for Transformational Change",
+    subtitleEn: "Intertwined Crises, Collective Action and Resilience",
+    publisher: "Routledge",
+    role: "author",
+    forthcoming: true,
+    summary: {
+      sv: "Kommande bok på engelska för Routledge, om sammanflätade kriser, kollektivt handlande och resiliens.",
+      en: "A forthcoming book in English for Routledge, on intertwined crises, collective action and resilience.",
+    },
+  },
 ];
 
 /**
@@ -605,6 +702,64 @@ export type MediaItem = {
 };
 
 export const media: MediaItem[] = [
+  {
+    /*
+      ENGLISH-LANGUAGE WORK. Supplied by Kata, 31 Dec 2026, and verified:
+      the byline on the page reads "by Paula Richter, Frida Hylander, Kata
+      Nylén and Kali Andersson".
+
+      It leads the list with the WION clip below it because the site now has
+      to answer a question it never used to: can an English-speaking
+      organisation book her, and has she worked in English before. Two items
+      is not many, and burying them would waste both.
+    */
+    id: "ecopsychepedia-behaviour-change",
+    url: "https://ecopsychepedia.org/glossary/behaviour-change/",
+    source: "Ecopsychepedia",
+    kind: "web",
+    role: "contributor",
+    title: {
+      sv: "Behaviour change",
+      en: "Behaviour change",
+    },
+    note: {
+      sv: "Kata har skrivit uppslagsordet om beteendeförändring i stor skala tillsammans med Paula Richter, Frida Hylander och Kali Andersson.",
+      en: "Kata co-wrote this entry on large-scale behaviour change with Paula Richter, Frida Hylander and Kali Andersson.",
+    },
+    featured: true,
+  },
+  {
+    /*
+      Verified 31 Dec 2026: public, and embeddable (YouTube's oEmbed returns
+      an iframe for it). Linked rather than embedded all the same. A YouTube
+      embed drops tracking cookies before a visitor has agreed to anything,
+      and this site deliberately has no cookie banner. One clip is not worth
+      acquiring one.
+
+      ⚠️ NOT independently checked: that Kata actually appears in it, or
+      where. Nobody here has watched it. Climate Psyched lists it under their
+      own work and Kata says it is hers, which is good enough to link but not
+      to describe in detail, so the note stays general.
+    */
+    id: "wion-climate-tracker-eco-anxiety",
+    url: "https://www.youtube.com/watch?v=Cs0NWkZTi1k",
+    source: "WION",
+    kind: "tv",
+    role: "interview",
+    title: {
+      sv: "WION Climate Tracker: What is eco-anxiety?",
+      en: "WION Climate Tracker: What is eco-anxiety?",
+    },
+    note: {
+      sv: "Kata medverkade som expert på klimatpsykologi i den internationella nyhetskanalen WION.",
+      en: "Kata appeared as a climate psychology expert on the international news channel WION.",
+    },
+    linkLabel: {
+      sv: "Se inslaget på YouTube",
+      en: "Watch the clip on YouTube",
+    },
+    featured: true,
+  },
   {
     /*
       An ongoing column rather than a one-off appearance, which is why it

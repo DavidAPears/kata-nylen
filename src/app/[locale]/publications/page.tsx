@@ -57,7 +57,14 @@ function PublicationEntry({
     : publication.subtitle;
   // Mark the language honestly so screen readers pronounce it correctly.
   const titleLang = translated ? "en" : "sv";
-  const showsTranslatedTitle = translated;
+  /*
+    Whether to print the original title in the details line.
+
+    It exists so the Swedish title of a Swedish book stays visible and
+    searchable on the English page. A book written in English has no other
+    title, so printing it again just says the same words twice.
+  */
+  const showsTranslatedTitle = translated && publication.originalLanguage !== "en";
 
   return (
     <li className="border-t border-[var(--color-line)] py-8">
@@ -94,14 +101,26 @@ function PublicationEntry({
 
         <div>
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            {/* A forthcoming book can have no publisher page yet. Linking the
+                title to nothing, or to a guess, is worse than plain text. */}
             <h3 className="text-xl" lang={titleLang}>
-              <ExternalAnchor href={publication.url} underline={false}>
-                <span className="underline-offset-4 hover:underline">{title}</span>
-              </ExternalAnchor>
+              {publication.url ? (
+                <ExternalAnchor href={publication.url} underline={false}>
+                  <span className="underline-offset-4 hover:underline">{title}</span>
+                </ExternalAnchor>
+              ) : (
+                title
+              )}
             </h3>
             {publication.isCurrent ? (
               <span className="bg-[var(--color-leaf)] px-2 py-0.5 text-xs uppercase tracking-[0.12em] text-white">
                 {copy.currentLabel}
+              </span>
+            ) : null}
+            {/* Said plainly, so nobody goes looking for a book they cannot buy. */}
+            {publication.forthcoming ? (
+              <span className="border border-[var(--color-ink-muted)] px-2 py-0.5 text-xs uppercase tracking-[0.12em] text-[var(--color-ink-muted)]">
+                {copy.forthcomingLabel}
               </span>
             ) : null}
           </div>

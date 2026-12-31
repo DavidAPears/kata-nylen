@@ -240,6 +240,8 @@ export type PublicationsContent = {
   /** Link text out to the publisher, and the thumbnail's hover label. */
   viewLabel: string;
   currentLabel: string;
+  /** Marks a title that is announced but not yet published. */
+  forthcomingLabel: string;
   /** Quiet pointer to the media page at the foot of the list. */
   mediaNudge: string;
   mediaNudgeLink: string;

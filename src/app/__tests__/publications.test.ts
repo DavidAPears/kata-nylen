@@ -19,7 +19,13 @@ describe("publications data", () => {
     for (const p of publications) {
       expect(p.title, `${p.id} title`).toBeTruthy();
       expect(p.publisher, `${p.id} publisher`).toBeTruthy();
-      expect(() => new URL(p.url), `${p.id} url`).not.toThrow();
+      // A URL is optional only for a forthcoming title, which may not have a
+      // publisher page yet. Everything published must link to its source.
+      if (!p.url) {
+        expect(p.forthcoming, `${p.id} has no url, so it must be forthcoming`).toBe(true);
+        continue;
+      }
+      expect(() => new URL(p.url as string), `${p.id} url`).not.toThrow();
       expect(p.url.startsWith("https://"), `${p.id} must be https`).toBe(true);
     }
   });
@@ -94,8 +100,14 @@ describe("publications data", () => {
   it("gives every entry an English title, so an English reader knows what it is", () => {
     for (const p of publications) {
       expect(p.titleEn, `${p.id} needs an English title`).toBeTruthy();
-      // The English is a rendering, not a different book.
-      expect(p.titleEn).not.toBe(p.title);
+      // The English is a rendering, not a different book. The exception is a
+      // work written in English, where the two are the same string on
+      // purpose; `originalLanguage` is what says so.
+      if (p.originalLanguage === "en") {
+        expect(p.titleEn, `${p.id} is English, so both titles should match`).toBe(p.title);
+      } else {
+        expect(p.titleEn).not.toBe(p.title);
+      }
     }
   });
 

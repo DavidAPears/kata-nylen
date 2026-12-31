@@ -54,7 +54,24 @@ describe("media", () => {
   it("features a small enough selection to be a selection", () => {
     const featured = media.filter((m) => m.featured);
     expect(featured.length).toBeGreaterThan(2);
-    expect(featured.length, "a highlights list should stay short").toBeLessThan(7);
+    /*
+      Raised from 6 to 8 on 31 Dec 2026. The selection used to do one job,
+      showing she is covered in Swedish media. It now does two: the English
+      items are there to answer "has she worked in English", which the
+      Swedish ones cannot. Eight is still a selection; the full list is
+      longer than twenty.
+
+      This is the ceiling, not a target. If it needs raising again, demote
+      something instead.
+    */
+    expect(featured.length, "a highlights list should stay short").toBeLessThan(9);
+  });
+
+  it("features work in English, which is what an English reader is checking for", () => {
+    const featuredEnglish = media.filter(
+      (m) => m.featured && ["ecopsychepedia-behaviour-change", "wion-climate-tracker-eco-anxiety"].includes(m.id),
+    );
+    expect(featuredEnglish.length).toBe(2);
   });
 
   it("covers more than one kind of outlet", () => {
